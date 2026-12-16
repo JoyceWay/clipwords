@@ -111,6 +111,12 @@ button{font:inherit;color:inherit}
 .opt.no{opacity:.45}
 .why{margin:12px 0 0}
 .why[hidden]{display:none}
+.fact{border-left:2px solid var(--gold);padding-left:14px}
+.fact p{margin:0}
+.fact p.zh{margin-top:6px}
+.fact .lock{color:var(--faint);font-size:14px}
+.fact a{color:var(--faint);font-size:12px}
+.fact [hidden]{display:none}
 .upnext{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .upnext li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .upnext li span{color:var(--faint);font-size:13px;margin-right:8px}
@@ -183,6 +189,7 @@ const card = (w, i, label) => `
   ${w.game ? `<div class="blk"><h3>小游戏</h3><div class="game" data-i="${i}"><p class="qq">${esc(w.game.q[0])}<span>${esc(w.game.q[1])}</span></p>
     ${w.game.opts.map((o,k) => `<button class="opt" type="button" data-k="${k}">${esc(o[0])}<span>${esc(o[1])}</span></button>`).join("")}
     <p class="why" hidden>${esc(w.game.why[0])}<br><span class="zh">${esc(w.game.why[1])}</span></p></div></div>` : ""}
+  ${w.fact ? `<div class="blk"><h3>冷知识 · Did you know?</h3><div class="fact" data-i="${i}">${w.game ? `<p class="lock">答完上面的小游戏，解锁一个冷知识。</p>` : ""}<div class="fbody"${w.game ? " hidden" : ""}><p>${esc(w.fact.en)}</p><p class="zh">${esc(w.fact.zh)}</p><p style="margin-top:6px"><a href="${esc(w.fact.src[1])}" rel="noopener">来源：${esc(w.fact.src[0])}</a></p></div></div></div>` : ""}
   <div class="blk"><h3>例句</h3><p>${mark(w.ex, w)}</p><p class="zh">${esc(w.exZh)}</p></div>
 </article>`;
 
@@ -201,6 +208,8 @@ document.querySelectorAll(".game").forEach(g => {
     g.dataset.done = 1;
     g.querySelectorAll(".opt").forEach((o,k) => o.classList.add(w.game.opts[k][2] ? "ok" : "no"));
     g.querySelector(".why").hidden = false;
+    const f = document.querySelector(`.fact[data-i="${g.dataset.i}"]`);
+    if (f) { f.querySelector(".fbody").hidden = false; const l = f.querySelector(".lock"); if (l) l.remove(); }
   });
 });
 
