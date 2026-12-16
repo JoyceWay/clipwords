@@ -2,7 +2,7 @@
 
 **Grades 6–12 vocab from movies · 电影台词里学初高中词汇**
 
-Website: https://joyceway.github.io/clipwords/
+Website: https://clips.roastprep.com/ (part of RoastPrep)
 YouTube: https://www.youtube.com/@ClipWordsVocab
 
 Each word comes with a short movie clip (played from YouTube), the line highlighted as the word is said, a bilingual meaning sheet (definition, example, synonyms and antonyms, word roots, common phrases, pronunciation) and an optional quiz.
