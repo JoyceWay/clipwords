@@ -3,718 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClipWords · 片段词 — Grades 6–12 vocab from movies</title>
-<meta name="description" content="Learn big words from real movie lines. Short clips, the moment the word is said, a clear meaning in English and Chinese, and a quick quiz. Four levels, from first English words to grades 11–12.">
+<title>ClipWords · 片段词 — 一句电影台词，记住一个词</title>
+<meta name="description" content="Learn big words from real movie lines. A few seconds of a movie clip, the word lit up the moment it's said, a clear meaning in English and Chinese, a joke from Pop and a quick game. Part of RoastPrep.">
 <link rel="canonical" href="https://clips.roastprep.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClipWords · 片段词">
-<meta property="og:title" content="ClipWords · 片段词 — big words from real movie lines">
-<meta property="og:description" content="Short movie clips, the word lit up the moment it's said, bilingual meanings and quick quizzes.">
+<meta property="og:title" content="ClipWords · 片段词 — one movie line, one word that sticks">
+<meta property="og:description" content="A few seconds of a real movie clip, the word lit up the moment it's said, bilingual meanings and a quick game.">
 <meta property="og:url" content="https://clips.roastprep.com/">
 <meta property="og:image" content="https://clips.roastprep.com/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12141c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141312'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f3efe7' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  --bg: #12141c;
-  --panel: #1c1f2b;
-  --line: #2d3142;
-  --text: #f1ede4;
-  --muted: #9ca2b6;
-  --accent: #f5b93a;
-  --accent-ink: #1d1604;
-  --good: #5fd08a;
-  --bad: #ff7a6b;
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
-button { font: inherit; color: inherit; }
-.app { position: relative; display: flex; flex-direction: column; height: 100%; max-width: 520px; margin: 0 auto; overflow: hidden; touch-action: none; }
-
-header { display: flex; align-items: center; gap: 8px; padding: 10px 14px 8px; }
-.brand { font-family: var(--display); font-weight: 700; font-size: 15px; white-space: nowrap; flex-shrink: 0; }
-.brand span { color: var(--accent); }
-.series { font: inherit; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 999px; padding: 2px 9px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-.series::after { content: " ▾"; font-size: 10px; }
-.subhead { display: flex; padding: 0 14px 8px; min-width: 0; }
-.levelmenu { position: absolute; top: 74px; left: 14px; z-index: 30; background: #1b1e29; border: 1px solid var(--line); border-radius: 12px; padding: 6px; min-width: 210px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
-.levelmenu[hidden] { display: none; }
-.levelmenu button { display: flex; width: 100%; justify-content: space-between; gap: 12px; font: inherit; font-size: 14px; color: var(--text); background: none; border: 0; border-radius: 8px; padding: 9px 10px; text-align: left; cursor: pointer; }
-.levelmenu button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.levelmenu button:disabled { color: var(--muted); opacity: .55; cursor: default; }
-.levelmenu small { color: inherit; opacity: .75; font-size: 12px; }
-.menubrand { font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--muted); padding: 6px 10px 8px; }
-.menubrand span { color: var(--accent); }
-.spacer { flex: 1; }
-.lang { flex-shrink: 0; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--panel); }
-.lang button { white-space: nowrap; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-.quizbtn { border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-.quizbtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-.progress { height: 3px; background: var(--line); margin: 0 14px 10px; border-radius: 2px; overflow: hidden; }
-.progress i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
-
-.stage { position: relative; margin: 0 14px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #07080c; border: 1px solid var(--line); flex: none; }
-#player, #player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.jump { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: var(--text); text-align: center; padding: 14px;
-  background: radial-gradient(ellipse at 50% 120%, rgba(245,185,58,.2), transparent 60%), repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px); }
-.play { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; box-shadow: 0 6px 24px rgba(245,185,58,.35); }
-.play svg { width: 24px; height: 24px; margin-left: 4px; }
-.jump b { font-size: 15px; } .jump small { color: var(--muted); font-size: 12px; }
-.quizcover { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 16px;
-  background: radial-gradient(circle at 50% 40%, rgba(245,185,58,.25), transparent 65%), #0c0e14; }
-.quizcover b { display: block; font-family: var(--display); font-size: 30px; font-weight: 800; color: var(--accent); }
-.quizcover span { color: var(--muted); font-size: 14px; }
-.app.is-quiz .quizcover { display: grid; }
-.app.is-quiz .stage { aspect-ratio: auto; height: 76px; }
-.app.is-quiz .quizcover b { font-size: 22px; display: inline; margin-right: 10px; }
-.app.is-quiz .quizcover span { font-size: 13px; }
-.app.is-quiz #player { visibility: hidden; }
-.clipbar { position: relative; height: 4px; margin: 8px 14px 0; background: var(--line); border-radius: 2px; }
-.clipbar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; }
-.clipbar .mk { position: absolute; top: -3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); border: 2px solid var(--bg); }
-.app.is-quiz .clipbar, .app.link-mode .clipbar { display: none; }
-
-.cliprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 14px 0; font-size: 12px; color: var(--muted); min-height: 26px; }
-.cliprow button, .cliprow a { background: none; border: 0; padding: 2px 0; color: var(--muted); cursor: pointer; text-decoration: none; font-size: 12px; }
-.soundbtn { background: var(--accent) !important; color: var(--accent-ink) !important; font-weight: 700; padding: 3px 10px !important; border-radius: 999px; }
-
-.panel { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 10px 14px 0; min-height: 0; }
-.panel > * { flex-shrink: 0; }
-.slide-in { animation: slideIn .28s ease-out; }
-.slide-back { animation: slideBack .28s ease-out; }
-
-.chip { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 0; min-height: 30px; flex-shrink: 0; }
-.chip small { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
-.chip .w { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .01em; }
-.chip .w.hidden { color: var(--line); letter-spacing: .2em; }
-.chip .w.pop { color: var(--accent); animation: pop .5s ease-out; }
-.chip .ipa { color: var(--muted); font-size: 13px; }
-
-.caption { background: var(--panel); border-radius: 12px; padding: 12px 14px; min-height: 86px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.caption p { margin: 0; font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.3; transition: opacity .2s; }
-.caption p.dim { opacity: .35; }
-.caption .sw { border-bottom: 2px dashed var(--muted); }
-.caption .sw.lit { color: var(--accent); font-weight: 800; border-bottom: 2px solid var(--accent); text-shadow: 0 0 18px rgba(245,185,58,.55); display: inline-block; margin: 0 .1em; animation: pop .5s ease-out; }
-.caption footer { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.rating { border: 1px solid var(--muted); border-radius: 4px; padding: 0 4px; font-size: 10px; font-weight: 700; color: var(--text); }
-
-.host { display: flex; align-items: flex-end; gap: 8px; }
-.host svg { width: 76px; height: 84px; flex: none; }
-.host svg.bounce { animation: bounce .6s ease-out; }
-.bubble { position: relative; flex: 1; background: var(--text); color: var(--bg); border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 15px; line-height: 1.4; min-height: 52px; }
-.bubble b { font-family: var(--display); font-weight: 800; color: #b5760a; }
-.bubble.pop { animation: pop .4s ease-out; }
-.e { display: none; }
-svg[data-e="neutral"] .e-neutral, svg[data-e="listen"] .e-listen, svg[data-e="wow"] .e-wow, svg[data-e="happy"] .e-happy, svg[data-e="oops"] .e-oops { display: inline; }
-
-.actions { display: flex; gap: 10px; }
-.actions button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; cursor: pointer; }
-.actions button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.actions button:focus-visible, .lang button:focus-visible, .navbtn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-
-.qsentence { font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.35; background: var(--panel); border-radius: 12px; padding: 12px 14px; }
-.qsentence .blank { display: inline-block; min-width: 90px; border-bottom: 3px solid var(--accent); color: var(--accent); font-weight: 800; text-align: center; }
-.options { display: flex; flex-direction: column; gap: 8px; }
-.options button { text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-family: var(--display); font-weight: 700; font-size: 18px; cursor: pointer; }
-.options button b { color: var(--accent); margin-right: 12px; }
-.options button.right b { color: var(--good); } .options button.wrong b { color: var(--bad); }
-.qprompt { font-size: 13px; color: var(--muted); margin-bottom: -4px; }
-.options { gap: 6px !important; }
-@media (max-width: 370px) { .brand { font-size: 14px; } .quizbtn, .lang button { padding-left: 7px; padding-right: 7px; } }
-@media (max-height: 700px) { .app.is-quiz .host svg { width: 48px; height: 54px; } .app.is-quiz .bubble { font-size: 14px; padding: 8px 10px; min-height: 0; } .qsentence { font-size: 17px; } }
-.options button.right { border-color: var(--good); color: var(--good); }
-.options button.wrong { border-color: var(--bad); color: var(--bad); }
-.options button:disabled { cursor: default; }
-
-.foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--muted); }
-.navbtns { display: flex; gap: 8px; }
-.navbtn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 16px; }
-.navbtn:disabled { opacity: .3; cursor: default; }
-
-.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
-.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 72%; background: #191c27; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 8px 16px calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .25s ease-out; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; gap: 12px; }
-.app.sheet-open .sheet { transform: none; }
-.app.sheet-open .sheet-bg { opacity: 1; pointer-events: auto; }
-.grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 4px auto 2px; }
-.sheet h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; }
-.sheet .pron { color: var(--muted); font-size: 14px; margin-top: -8px; }
-.sheet .pron i { font-style: normal; color: var(--accent); margin-left: 6px; }
-.def-en { font-size: 19px; font-weight: 700; line-height: 1.35; }
-.def-zh { font-size: 17px; color: var(--muted); margin-top: -8px; }
-.box { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--panel); font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
-.box .zh { color: var(--muted); font-size: 14px; }
-.box .label { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
-.box mark { background: none; color: var(--accent); font-weight: 700; }
-.box .en { font-family: var(--display); font-weight: 500; }
-.closebtn { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; cursor: pointer; }
-.soundbtn.off { background: transparent !important; color: var(--muted) !important; border: 1px solid var(--line); font-weight: 600; }
-.say { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; font-size: 16px; padding: 2px 10px; cursor: pointer; vertical-align: middle; }
-.wl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.wl li { font-size: 15px; }
-.wl li .zh { display: block; color: var(--muted); font-size: 13px; }
-.wl .hd { color: var(--accent); font-weight: 800; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips i { font-style: normal; font-size: 14px; padding: 3px 9px; border-radius: 999px; background: #262a38; }
-.box.tip { border-left: 3px solid var(--accent); }
-.legal { font-size: 11px; line-height: 1.5; color: var(--muted); margin: 6px 2px 0; }
-.sheetlinks { font-size: 13px; margin: 12px 2px 0; color: var(--muted); }
-.sheetlinks a { color: var(--accent); }
-
-@keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
-@keyframes bounce { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-12px); } 65% { transform: translateY(2px); } }
-@keyframes slideIn { from { transform: translateY(24px); opacity: .2; } to { transform: none; opacity: 1; } }
-@keyframes slideBack { from { transform: translateY(-24px); opacity: .2; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media (max-height: 640px) { .host svg { width: 60px; height: 66px; } .caption p { font-size: 18px; } .caption { min-height: 72px; } }
-@media (max-width: 400px) { .chip .w { font-size: 23px; } }
-/* When a long quote or message doesn't fit, step the panel down instead of letting it overlap. */
-.app.tight .panel { gap: 7px; padding-top: 6px; }
-.app.tight .caption { min-height: 0; padding: 9px 12px; }
-.app.tight .caption p { font-size: 17px; }
-.app.tight .host svg { width: 52px; height: 58px; }
-.app.tight .actions button { padding: 9px; }
-.app.tighter .host svg { width: 40px; height: 44px; }
-.app.tighter .caption p { font-size: 15.5px; }
-.app.tighter .bubble { font-size: 14px; min-height: 0; padding: 8px 10px; }
-/* Short screens (most phones in a browser): the episode chip takes the brand's place in the header, so it costs no height. */
-@media (max-height: 760px) { .app > header .brand { display: none; } .subhead { position: absolute; top: 10px; left: 14px; padding: 0; z-index: 2; max-width: calc(100% - 196px); } .subhead .series { min-height: 26px; } .levelmenu { top: 44px; } }
+:root{color-scheme:dark;--bg:#121110;--panel:#1a1917;--line:rgba(243,239,231,.10);--ink:#f3efe7;--mute:#a39e94;--faint:#77726a;--gold:#d8b878;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+--serif:ui-serif,"New York","Songti SC","Noto Serif SC",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:62px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);letter-spacing:.005em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding-left:20px;padding-right:20px}
+.zh{color:var(--mute)}
+.small{font-size:13px;color:var(--faint)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-  <header>
-    <div class="brand" id="brand"></div>
-    <div class="spacer"></div>
-    <button type="button" class="quizbtn" id="quizBtn" aria-pressed="true"></button>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="langZh" aria-pressed="true">中英</button>
-      <button type="button" id="langEn" aria-pressed="false">EN</button>
-    </div>
-  </header>
-  <div class="subhead"><button type="button" class="series" id="series" aria-haspopup="menu" aria-expanded="false"></button></div>
-  <div class="progress"><i id="bar"></i></div>
-  <div class="levelmenu" id="levelMenu" role="menu" hidden></div>
 
-  <div class="stage" id="stage">
-    <div id="player"></div>
-    <div class="quizcover" id="quizcover"></div>
-  </div>
-  <div class="clipbar" id="clipbar"><i id="clipfill"></i></div>
-  <div class="cliprow" id="cliprow"></div>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(18,17,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.brand a{text-decoration:none}
+.brand span{color:var(--faint);font-weight:400;margin:0 6px}
+.chip{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;text-decoration:none}
+</style>
+<header class="bar"><div class="wrap">
+  <span class="brand"><a href="https://roastprep.com/">RoastPrep</a><span>/</span><a href="./">ClipWords 片段词</a></span>
+  <a class="chip" href="w/">全部单词</a>
+</div></header>
 
-  <div class="panel" id="panel"></div>
+<style>
+.hero{padding-top:48px;padding-bottom:28px}
+.hero h1{font:400 clamp(30px,7vw,40px)/1.15 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+.hero p{margin:0 0 4px;font-size:17px}
+.hero .zh{font-size:16px}
+.go{display:inline-block;margin-top:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:999px;padding:12px 22px;min-height:44px}
+.sec{padding-top:40px;border-top:1px solid var(--line)}
+.sec h2{font:400 26px/1.25 var(--serif);margin:0 0 4px}
+.sec .sub{margin:0}
+</style>
+<section class="hero wrap">
+  <h1>一句电影台词，<br>记住一个词。</h1>
+  <p>One movie line. One word that sticks.</p>
+  <p class="zh">每集一个词：先看几秒电影片段，再听 Pop 吐槽，最后玩一个小游戏。</p>
+  <a class="go" href="#season">从第 1 集开始</a>
+</section>
 
-  <div class="foot">
-    <span id="hint"></span>
-    <div class="navbtns">
-      <button type="button" class="navbtn" id="prev" aria-label="Previous">▲</button>
-      <button type="button" class="navbtn" id="next" aria-label="Next">▼</button>
-    </div>
-  </div>
+<style>
+.ep{padding:32px 0 40px;border-bottom:1px solid var(--line)}
+.ep:last-child{border-bottom:0}
+.eplab{font-size:13px;color:var(--faint);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;background:radial-gradient(120% 90% at 20% 0%,#2a2722 0%,#171614 55%,#0e0d0c 100%);text-align:left;border:0;cursor:pointer;width:100%}
+.cover[hidden]{display:none}
+.cover .w{font:600 clamp(28px,8vw,40px)/1.05 var(--sans);letter-spacing:-.015em}
+.cover .ph{font-size:13px;color:var(--mute);margin-top:6px}
+.cover q{font:italic 400 clamp(16px,4.4vw,19px)/1.4 var(--serif);color:#e7e2d8;quotes:"“" "”"}
+.cover q em{font-style:italic;color:var(--gold)}
+.cover .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.play{display:inline-flex;align-items:center;gap:8px;background:rgba(243,239,231,.12);border-radius:999px;padding:8px 14px;color:var(--ink);font-weight:600;white-space:nowrap}
+.play::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.under[hidden]{display:none}
+.cap{font:italic 400 17px/1.45 var(--serif);color:#e7e2d8}
+.cap em{font-style:italic;color:var(--gold);transition:color .2s}
+.cap em.off{color:inherit}
+.sound{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px;white-space:nowrap;min-height:40px}
+.sound[hidden]{display:none}
+.src{font-size:12px;color:var(--faint);margin-top:8px}
+.def{margin-top:24px}
+.def .hw{font:600 22px/1.2 var(--sans)}
+.def .pos{color:var(--mute);font-size:14px;margin-left:8px}
+.def p{margin:6px 0 0}
+.blk{margin-top:28px}
+.blk h3{font-size:13px;font-weight:600;color:var(--faint);margin:0 0 8px}
+.blk>p{margin:0}
+.blk>p.zh{margin-top:6px}
+.pop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border-radius:14px;padding:16px}
+.pop .av{width:44px;height:44px;border-radius:50%;background:#2a2722;display:grid;place-items:center}
+.popi{width:28px;height:31px}
+.pop p{margin:0}
+.pop p+p{margin-top:8px}
+.root{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.root span{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.root i{font-style:normal;color:var(--faint)}
+.game{background:var(--panel);border-radius:14px;padding:18px}
+.game .qq{margin:0 0 12px;font-weight:600}
+.game .qq span,.opt span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;min-height:44px;line-height:1.4}
+.opt:hover{border-color:rgba(243,239,231,.28)}
+.opt.ok,.opt.ok span{border-color:var(--gold);color:var(--gold)}
+.opt.no{opacity:.45}
+.why{margin:12px 0 0}
+.why[hidden]{display:none}
+.upnext{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.upnext li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.upnext li span{color:var(--faint);font-size:13px;margin-right:8px}
+.upnext li small{display:block;color:var(--faint);font-size:12px}
+.grp{margin:32px 0 0;font-size:13px;color:var(--faint);font-weight:600}
+</style>
 
-  <div class="sheet-bg" id="sheetBg"></div>
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetWord"></div>
-</div>
+<section class="sec wrap" id="season">
+  <h2>中级篇 · 第 1 季 · 性格与为人</h2>
+  <p class="sub small">Intermediate · Grades 9–10 · Season 1: Character · 12 集，每周更新</p>
+  <div id="s1"></div>
+  <h3 class="grp">本季接下来</h3>
+  <ul class="upnext" id="upnext"></ul>
+</section>
+
+<section class="sec wrap" id="more" style="margin-top:48px">
+  <h2>更多已上线的词</h2>
+  <p class="sub small">More words from other seasons. 它们会陆续换成新写法。</p>
+  <div id="others"></div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:28px 0 60px;font-size:13px;color:var(--faint);margin-top:40px}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="foot wrap">
+  <p>片段由 YouTube 上的上传者提供，只播放其中几秒。点“播放”之前不会加载 YouTube；播放时 YouTube 可能会设置它自己的 cookie。</p>
+  <p><a href="https://www.youtube.com/t/terms">YouTube 服务条款</a> · <a href="https://policies.google.com/privacy">Google 隐私政策</a> · <a href="w/">全部单词</a> · <a href="https://roastprep.com/">RoastPrep</a></p>
+  <p>ClipWords · 片段词 是 RoastPrep 的一个系列。</p>
+</footer>
 
 <script src="words.js"></script>
 <script>
-// ---------- Content ----------
-// Each clip: YouTube id, start/end seconds, and caption cues. cue.t = when the line appears, cue.hit = when the word is said
-// (measured from YouTube's own captions). Lines are kept short; the clip carries the rest of the scene.
-// Four levels, 12 episodes per season, one word per episode.
-const LEVELS = {
-  starter: { zh: "入门", en: "Starter", sub: { zh: "刚学英语", en: "New to English" } },
-  basic: { zh: "基础", en: "Basic", sub: { zh: "6–8 年级", en: "Grades 6–8" } },
-  inter: { zh: "中级", en: "Intermediate", sub: { zh: "9–10 年级", en: "Grades 9–10" } },
-  adv: { zh: "高级", en: "Advanced", sub: { zh: "11–12 年级", en: "Grades 11–12" } }
-};
-const LEVEL_ORDER = ["starter", "basic", "inter", "adv"];
-const ALL_WORDS = (window.SAT_WORDS || []).slice().sort((a, b) =>
-  LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.season - b.season || a.ep - b.ep);
-let LEVEL = "all";
-let WORDS = ALL_WORDS;
-const levelWords = (lv) => (lv === "all" ? ALL_WORDS : ALL_WORDS.filter((w) => w.level === lv));
-const epLabel = (w) => L(`${LEVELS[w.level].zh}篇 · 第${w.season}季 第${w.ep}集`, `${LEVELS[w.level].en} · S${w.season} · E${w.ep}`);
-// Feed: a quiz after episodes 6 and 12 once that half-season is all online;
-// until then, a quiz after every 5 words. Quizzes can be switched off.
-const FEED = [];
-let QUIZ = true;
-function buildFeed() {
-  FEED.length = 0;
-  WORDS = levelWords(LEVEL);
-  let pending = [];
-  WORDS.forEach((w) => {
-    FEED.push({ type: "word", w });
-    pending.push(w);
-    if (!QUIZ) return;
-    if (w.ep === 6 || w.ep === 12) {
-      const half = WORDS.filter((x) => x.level === w.level && x.season === w.season && x.ep > w.ep - 6 && x.ep <= w.ep);
-      if (half.length === 6) {
-        FEED.push({ type: "quiz", block: half });
-        pending = pending.filter((x) => !half.includes(x));
-        return;
-      }
-    }
-    if (pending.length === 5) { FEED.push({ type: "quiz", block: pending }); pending = []; }
+{
+const W = window.SAT_WORDS || [];
+const POP = `<svg class="popi" viewBox="0 0 100 112" aria-hidden="true"><defs><clipPath id="cupc"><path d="M17 44 H83 L75 108 H25 Z"/></clipPath></defs><g fill="#fff4d6" stroke="#e7cf98" stroke-width="1.5"><circle cx="24" cy="40" r="10"/><circle cx="76" cy="40" r="10"/><circle cx="34" cy="28" r="12"/><circle cx="66" cy="28" r="12"/><circle cx="50" cy="20" r="14"/><circle cx="42" cy="38" r="11"/><circle cx="58" cy="38" r="11"/></g><path d="M17 44 H83 L75 108 H25 Z" fill="#fff"/><g clip-path="url(#cupc)" fill="#e2453c"><rect x="17" y="40" width="11" height="70"/><rect x="39" y="40" width="11" height="70"/><rect x="61" y="40" width="11" height="70"/></g><path d="M17 44 H83 L75 108 H25 Z" fill="none" stroke="#b8322b" stroke-width="2"/><ellipse cx="50" cy="76" rx="22" ry="19" fill="#fff4d6"/><circle cx="42" cy="72" r="3.4" fill="#1d1604"/><circle cx="58" cy="72" r="3.4" fill="#1d1604"/><path d="M43 82 Q50 87 57 82" stroke="#1d1604" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+const LV = {starter:"入门篇", basic:"基础篇", inter:"中级篇", adv:"高级篇"};
+const UP = [[3,"arrogance","傲慢；自大"],[4,"vulnerable","易受伤害的"],[5,"incompetence","无能；不称职"],[6,"humility","谦逊"],[7,"integrity","正直"],[8,"naive","天真的"],[9,"cynical","愤世嫉俗的"],[10,"candid","坦率的"],[11,"benevolent","仁慈的"],[12,"malicious","恶意的"]];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stem = w => w.word.slice(0, Math.max(5, w.word.length - 2));
+const mark = (text, w, cls) => { const i = text.toLowerCase().indexOf(stem(w)); if (i < 0) return esc(text);
+  let j = i; while (j < text.length && /[a-z’'-]/i.test(text[j])) j++;
+  return esc(text.slice(0,i)) + `<em${cls?` class="${cls}"`:""}>` + esc(text.slice(i,j)) + "</em>" + esc(text.slice(j)); };
+const quoteCue = w => w.cues.find(c => c.hit != null) || w.cues[0];
+
+const s1 = W.filter(w => w.level === "inter" && w.season === 1).sort((a,b) => a.ep - b.ep);
+const rest = W.filter(w => !s1.includes(w));
+const order = ["basic","inter","starter","adv"];
+rest.sort((a,b) => order.indexOf(a.level) - order.indexOf(b.level) || a.season - b.season || a.ep - b.ep);
+const ALL = [...s1, ...rest];
+
+const card = (w, i, label) => `
+<article class="ep" id="${esc(w.word)}">
+  <div class="eplab"><span>${label}</span><span>${esc(w.zhMovie || "")}</span></div>
+  <div class="stage" data-i="${i}">
+    <button class="cover" type="button" aria-label="播放 ${esc(w.word)} 的片段">
+      <span><span class="w">${esc(w.word)}</span><br><span class="ph">${esc(w.pos)} ${esc(w.ipa)}</span></span>
+      <q>${mark(quoteCue(w).text.replace(/^…/, ""), w)}</q>
+      <span class="meta"><span>${esc(w.movie)} · ${w.year} · ${esc(w.rating).replace(/-/g, "\u2011")} · ${esc(w.speaker)}</span><span class="play" data-label>播放片段</span></span>
+    </button>
+  </div>
+  <div class="under" hidden><div class="cap" aria-live="polite"></div><button class="sound" type="button" hidden>打开声音</button></div>
+  <div class="src">片段：YouTube · ${esc(w.channel || "")}</div>
+  <div class="def"><span class="hw">${esc(w.word)}</span><span class="pos">${esc(w.pos)} · ${esc(w.short.en)}</span>
+    <p>${esc(w.en)}</p><p class="zh">${esc(w.zh)}</p></div>
+  ${w.pop ? `<div class="blk"><h3>Pop 说</h3><div class="pop"><span class="av" title="Pop">${POP}</span><div><p>${esc(w.pop.en)}</p><p class="zh">${esc(w.pop.zh)}</p></div></div></div>` : ""}
+  <div class="blk"><h3>这一幕</h3><p>${esc(w.scene ? w.scene.en : w.noteEn)}</p><p class="zh">${esc(w.scene ? w.scene.zh : w.noteZh)}</p></div>
+  ${w.root ? `<div class="blk"><h3>拆开记</h3><div class="root">${w.root.map(r => `<span>${esc(r[0])} <i>${esc(r[1])}</i></span>`).join("<i>+</i>")}</div><p class="zh">${esc(w.rootSum)}</p></div>` : ""}
+  ${w.game ? `<div class="blk"><h3>小游戏</h3><div class="game" data-i="${i}"><p class="qq">${esc(w.game.q[0])}<span>${esc(w.game.q[1])}</span></p>
+    ${w.game.opts.map((o,k) => `<button class="opt" type="button" data-k="${k}">${esc(o[0])}<span>${esc(o[1])}</span></button>`).join("")}
+    <p class="why" hidden>${esc(w.game.why[0])}<br><span class="zh">${esc(w.game.why[1])}</span></p></div></div>` : ""}
+  <div class="blk"><h3>例句</h3><p>${mark(w.ex, w)}</p><p class="zh">${esc(w.exZh)}</p></div>
+</article>`;
+
+document.getElementById("s1").innerHTML = s1.map((w,i) => card(w, i, `第 ${w.ep} 集 · Episode ${w.ep}`)).join("");
+document.getElementById("upnext").innerHTML = UP.filter(u => !s1.some(w => w.ep === u[0])).map(u => `<li><span>第 ${u[0]} 集</span>${esc(u[1])}<small>${esc(u[2])}</small></li>`).join("");
+let lastLv = "";
+document.getElementById("others").innerHTML = rest.map((w,k) => {
+  const head = w.level !== lastLv ? `<h3 class="grp">${LV[w.level] || ""}</h3>` : ""; lastLv = w.level;
+  return head + card(w, s1.length + k, `${LV[w.level] || ""} · 第 ${w.season} 季 · 第 ${w.ep} 集`);
+}).join("");
+
+document.querySelectorAll(".game").forEach(g => {
+  const w = ALL[+g.dataset.i];
+  g.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b || g.dataset.done) return;
+    g.dataset.done = 1;
+    g.querySelectorAll(".opt").forEach((o,k) => o.classList.add(w.game.opts[k][2] ? "ok" : "no"));
+    g.querySelector(".why").hidden = false;
   });
-}
-
-// ---------- State ----------
-let INLINE = false;
-try { INLINE = window.self === window.top; } catch (e) { INLINE = false; }
-const store = {
-  get(k, d) { try { const v = localStorage.getItem("satclips-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("satclips-" + k, JSON.stringify(v)); } catch (e) {} }
-};
-let LANG = store.get("lang", "zh");
-let idx = 0;
-let streak = store.get("streak", 0);
-let soundOn = false;
-let soundArmed = false;
-let loopTimer = null;
-// Browsers only allow sound after the viewer touches the page, so the first tap or swipe anywhere turns it on.
-function armSound() {
-  if (!INLINE || soundOn || soundArmed || !store.get("sound", true)) return;
-  soundArmed = true;
-  const once = () => {
-    ["pointerdown", "touchend", "keydown"].forEach((t) => document.removeEventListener(t, once, true));
-    soundArmed = false;
-    if (!soundOn && store.get("sound", true)) enableSound();
-  };
-  ["pointerdown", "touchend", "keydown"].forEach((t) => document.addEventListener(t, once, true));
-}
-let player = null, playerReady = false, ticker = null;
-let litWord = false, clipEnded = false;
-const quizState = {};
-const L = (zh, en) => (LANG === "zh" ? zh : en);
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const stem = (w) => w.replace(/(ly|e|s)$/i, "");
-const wordRe = (w) => new RegExp("\\b(" + stem(w) + "\\w*)", "gi");
-const ytWatch = (w) => `https://www.youtube.com/watch?v=${w.yt}&t=${Math.floor(w.start)}s`;
-
-// ---------- Host (original popcorn character) ----------
-const HOST_SVG = `
-<svg viewBox="0 0 100 112" id="hostSvg" data-e="neutral" aria-hidden="true">
-  <defs><clipPath id="cup"><path d="M17 44 H83 L75 108 H25 Z"/></clipPath></defs>
-  <g fill="#fff4d6" stroke="#e7cf98" stroke-width="1.5">
-    <circle cx="24" cy="40" r="10"/><circle cx="76" cy="40" r="10"/><circle cx="34" cy="28" r="12"/>
-    <circle cx="66" cy="28" r="12"/><circle cx="50" cy="20" r="14"/><circle cx="42" cy="38" r="11"/><circle cx="58" cy="38" r="11"/>
-  </g>
-  <path d="M17 44 H83 L75 108 H25 Z" fill="#fff"/>
-  <g clip-path="url(#cup)" fill="#e2453c"><rect x="17" y="40" width="11" height="70"/><rect x="39" y="40" width="11" height="70"/><rect x="61" y="40" width="11" height="70"/></g>
-  <path d="M17 44 H83 L75 108 H25 Z" fill="none" stroke="#b8322b" stroke-width="2"/>
-  <ellipse cx="50" cy="76" rx="22" ry="19" fill="#fff4d6"/>
-  <g class="e e-neutral"><circle cx="42" cy="72" r="3.4" fill="#1d1604"/><circle cx="58" cy="72" r="3.4" fill="#1d1604"/><path d="M43 82 Q50 87 57 82" stroke="#1d1604" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-  <g class="e e-listen"><circle cx="43" cy="70" r="3.4" fill="#1d1604"/><circle cx="59" cy="70" r="3.4" fill="#1d1604"/><ellipse cx="50" cy="83" rx="3" ry="2.4" fill="#1d1604"/><path d="M84 62 q7 8 0 16 M89 58 q11 12 0 24" stroke="#f5b93a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-  <g class="e e-wow"><circle cx="42" cy="71" r="5" fill="#1d1604"/><circle cx="58" cy="71" r="5" fill="#1d1604"/><circle cx="43.5" cy="69.5" r="1.6" fill="#fff"/><circle cx="59.5" cy="69.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="84" rx="5" ry="5.5" fill="#1d1604"/><path d="M8 30 l6 4 M10 18 l6 7 M92 30 l-6 4 M90 18 l-6 7" stroke="#f5b93a" stroke-width="2.6" stroke-linecap="round"/></g>
-  <g class="e e-happy"><path d="M38 73 q4 -6 8 0 M54 73 q4 -6 8 0" stroke="#1d1604" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M41 80 Q50 91 59 80 Z" fill="#1d1604"/><circle cx="35" cy="80" r="3" fill="#f7a9a0"/><circle cx="65" cy="80" r="3" fill="#f7a9a0"/></g>
-  <g class="e e-oops"><path d="M39 69 l6 5 M45 69 l-6 5 M55 69 l6 5 M61 69 l-6 5" stroke="#1d1604" stroke-width="2.4" stroke-linecap="round"/><path d="M42 84 q4 -3 8 0 q4 3 8 0" stroke="#1d1604" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-</svg>`;
-function host(expr, bounce) {
-  const s = $("hostSvg"); if (!s) return;
-  s.setAttribute("data-e", expr);
-  if (bounce) { s.classList.remove("bounce"); void s.getBoundingClientRect(); s.classList.add("bounce"); }
-}
-// Steps the panel down (smaller quote, smaller host) only when its content would spill over the buttons.
-function fitPanel(reset) {
-  const a = $("app"), p = $("panel");
-  if (reset) a.classList.remove("tight", "tighter");
-  const over = () => p.scrollHeight > p.clientHeight + 1;
-  if (over() && !a.classList.contains("tight")) a.classList.add("tight");
-  if (over()) a.classList.add("tighter");
-}
-function say(html, popIt) {
-  const b = $("bubble"); if (!b) return;
-  b.innerHTML = html;
-  fitPanel(false);
-  if (popIt) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
-}
-
-// ---------- Rendering ----------
-function renderChrome() {
-  const it = FEED[idx];
-  document.documentElement.lang = L("zh-CN", "en");
-  $("brand").innerHTML = L("Clip<span>Words</span> 片段词", "Clip<span>Words</span>");
-  $("langZh").setAttribute("aria-pressed", String(LANG === "zh"));
-  const qb = $("quizBtn"); qb.setAttribute("aria-pressed", String(QUIZ)); qb.textContent = QUIZ ? L("小测 开", "Quiz on") : L("小测 关", "Quiz off");
-  qb.title = QUIZ ? L("点一下关掉小测", "Tap to turn quizzes off") : L("点一下打开小测", "Tap to turn quizzes on");
-  $("langEn").setAttribute("aria-pressed", String(LANG === "en"));
-  if (it.type === "word") {
-    $("series").textContent = epLabel(it.w);
-  } else {
-    $("series").textContent = L("小测", "Quiz");
-  }
-  $("series").title = L("选择篇目", "Choose a level");
-  $("series").setAttribute("aria-label", `${$("series").textContent}. ${L("点一下选择篇目", "Tap to choose a level")}`);
-  const wordsSeen = FEED.slice(0, idx + 1).filter((x) => x.type === "word").length;
-  $("bar").style.width = (wordsSeen / WORDS.length) * 100 + "%";
-  $("hint").textContent = idx === FEED.length - 1 ? L("全部看完了！点 ▲ 可以往回翻", "All done! Tap ▲ to go back") : L("↑ 上滑看下一个", "↑ Swipe up for the next");
-  $("prev").disabled = idx === 0;
-  $("next").disabled = idx === FEED.length - 1;
-  $("app").classList.toggle("is-quiz", it.type === "quiz");
-  $("app").classList.toggle("link-mode", !INLINE);
-}
-
-function captionHTML(w, t) {
-  // t = current time; null in link mode (show everything, words lit).
-  let cue = null;
-  if (t === null) return w.cues.map((c) => `<p>${esc(c.text).replace(wordRe(w.word), '<span class="sw lit">$1</span>')}</p>`).join("");
-  for (const c of w.cues) if (t >= c.t - 0.05) cue = c;
-  const show = cue || w.cues[0];
-  const lit = cue && cue.hit !== null && t >= cue.hit;
-  const text = esc(show.text).replace(wordRe(w.word), `<span class="sw${lit ? " lit" : ""}">$1</span>`);
-  return `<p class="${cue ? "" : "dim"}">${text}</p>`;
-}
-
-function wordPanel(w) {
-  const movieLine = LANG === "zh" ? `${esc(w.movie)}（${esc(w.zhMovie)}，${w.year}）` : `${esc(w.movie)} (${w.year})`;
-  return `
-    <div class="chip"><small>${esc(L("今日单词", "WORD"))}</small><span class="w ${INLINE ? "hidden" : ""}" id="chipWord">${INLINE ? "• • • • •" : esc(w.word)}</span><span class="ipa" id="chipIpa">${INLINE ? "" : esc(w.ipa)}</span></div>
-    <div class="caption"><div id="capLine">${captionHTML(w, INLINE ? -1 : null)}</div>
-      <footer><span>${esc(w.speaker)} · ${movieLine}</span><span class="rating">${w.rating}</span></footer></div>
-    <div class="host">${HOST_SVG}<div class="bubble" id="bubble"></div></div>
-    <div class="actions"><button type="button" class="primary" id="meaningBtn">${L("看意思", "Meaning")}</button>${INLINE ? `<button type="button" id="replayBtn">↺ ${L("再看一遍", "Replay")}</button>` : ""}</div>`;
-}
-
-function quizPanel(q) {
-  const st = quizState[idx] || (quizState[idx] = makeQuiz(q.block));
-  const sentence = esc(st.target.ex).replace(wordRe(st.target.word), `<span class="blank" id="blank">${st.answered ? esc(st.target.word) : "?"}</span>`);
-  return `
-    <div class="qprompt">${L("哪个词填进去最合乎逻辑、最精确？", "Which choice completes the text with the most logical and precise word?")}</div>
-    <div class="qsentence">${sentence}</div>
-    <div class="options" id="options">${st.options.map((o, k) => {
-      let cls = "";
-      if (st.answered) { if (o === st.target.word) cls = "right"; else if (k === st.picked) cls = "wrong"; }
-      return `<button type="button" data-k="${k}" class="${cls}" ${st.answered ? "disabled" : ""}><b>${"ABCD"[k]}</b>${esc(o)}</button>`;
-    }).join("")}</div>
-    <div class="host">${HOST_SVG}<div class="bubble" id="bubble"></div></div>`;
-}
-function makeQuiz(block) {
-  const target = block[Math.floor(Math.random() * block.length)];
-  const others = block.filter((x) => x !== target).sort(() => Math.random() - 0.5).slice(0, 3).map((x) => x.word);
-  const options = [target.word, ...others].sort(() => Math.random() - 0.5);
-  return { target, options, answered: false, picked: -1 };
-}
-
-function clipRow(w) {
-  const src = `${L("片段", "Clip")}: YouTube · ${esc(w.channel)}${w.official ? L("（官方）", " (official)") : ""}`;
-  if (!INLINE) return `<span>${L("看完返回这里继续", "Come back here after")}</span><span>${src}</span>`;
-  const want = store.get("sound", true);
-  const btn = soundOn
-    ? `<button type="button" class="soundbtn off" id="muteBtn">🔇 ${L("静音", "Mute")}</button>`
-    : `<button type="button" class="soundbtn" id="soundBtn">🔊 ${want ? L("轻点屏幕任意处开声音", "Tap anywhere for sound") : L("开声音", "Sound on")}</button>`;
-  return `${btn}<a href="${ytWatch(w)}" target="_blank" rel="noopener">${L("在 YouTube 打开", "Open in YouTube")}</a>`;
-}
-
-function render(dir) {
-  const it = FEED[idx];
-  renderChrome();
-  closeSheet();
-  const panel = $("panel");
-  panel.classList.remove("slide-in", "slide-back"); void panel.offsetWidth;
-  if (dir) panel.classList.add(dir > 0 ? "slide-in" : "slide-back");
-  litWord = false; clipEnded = false;
-
-  if (it.type === "word") {
-    const w = it.w;
-    panel.innerHTML = wordPanel(w);
-    $("cliprow").innerHTML = clipRow(w);
-    if (INLINE) {
-      host("listen"); say(L(`仔细听……有个好词要来了`, `Listen… a big word is coming`));
-      drawClipbar(w);
-      loadClip(w);
-    } else {
-      $("player").innerHTML = jumpTile(w);
-      host("wow"); say(`<b>${esc(w.word)}</b> = ${esc(L(w.short.zh, w.short.en))}<br>${L("点上面到 YouTube 看这一句", "Tap above to watch the line")}`);
-    }
-    $("meaningBtn").addEventListener("click", openSheet);
-    const rp = $("replayBtn"); if (rp) rp.addEventListener("click", () => loadClip(w, true));
-  } else {
-    if (player && playerReady) player.pauseVideo();
-    stopTicker();
-    $("quizcover").innerHTML = `<div><b>${L("小测", "Quick quiz")}</b><span>${L("哪个词填进去最合适？", "Which word fits?")}</span></div>`;
-    $("cliprow").innerHTML = `<span>${L("连对", "Streak")}: ${streak} 🔥</span><span></span>`;
-    panel.innerHTML = quizPanel(it);
-    const st = quizState[idx];
-    if (st.answered) { const ok = st.options[st.picked] === st.target.word; host(ok ? "happy" : "oops"); say(quizFeedback(ok, st)); }
-    else { host("neutral"); say(L(`刚看过的 ${it.block.length} 个词里选一个`, `Pick one of the ${it.block.length} words you just saw`)); }
-    $("options").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => answer(+b.dataset.k)));
-  }
-  fitPanel(true);
-  store.set("idx", idx);
-  try { history.replaceState(null, "", it.type === "word" ? "#" + it.w.word : "#quiz-" + idx); } catch (e) {}
-}
-
-function quizFeedback(ok, st) {
-  return ok
-    ? `${L("答对了！", "Correct!")} <b>${esc(st.target.word)}</b> = ${esc(L(st.target.short.zh, st.target.short.en))}`
-    : `${L("差一点！答案是", "Close! It's")} <b>${esc(st.target.word)}</b> = ${esc(L(st.target.short.zh, st.target.short.en))}`;
-}
-function answer(k) {
-  const st = quizState[idx]; if (st.answered) return;
-  st.answered = true; st.picked = k;
-  const ok = st.options[k] === st.target.word;
-  streak = ok ? streak + 1 : 0; store.set("streak", streak);
-  $("panel").innerHTML = quizPanel(FEED[idx]);
-  $("cliprow").innerHTML = `<span>${L("连对", "Streak")}: ${streak} 🔥</span><span></span>`;
-  host(ok ? "happy" : "oops", true); say(quizFeedback(ok, st), true);
-}
-
-function jumpTile(w) {
-  const secs = Math.round(w.end - w.start);
-  const sub = LANG === "zh" ? `${esc(w.zhMovie)} · 从 ${mmss(w.start)} 开始，约 ${secs} 秒` : `${esc(w.movie)} · starts at ${mmss(w.start)}, about ${secs} sec`;
-  return `<a class="jump" href="${ytWatch(w)}" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#1d1604"/></svg></span><b>${L("到 YouTube 看这一句", "Watch this line on YouTube")}</b><small>${sub}</small></a>`;
-}
-
-// ---------- Meaning sheet ----------
-function openSheet() {
-  const it = FEED[idx]; if (it.type !== "word") return;
-  const w = it.w, zh = LANG === "zh";
-  const ex = esc(w.ex).replace(wordRe(w.word), "<mark>$1</mark>");
-  $("sheet").innerHTML = `
-    <div class="grab"></div>
-    <h2 id="sheetWord">${esc(w.word)} <button type="button" class="say" id="sayBtn" aria-label="${L("朗读", "Pronounce")}">🔊</button></h2>
-    <div class="pron">${esc(w.ipa)}<i>${esc(w.pos)}</i></div>
-    <div class="def-en">${esc(w.en)}</div>${zh ? `<div class="def-zh">${esc(w.zh)}</div>` : ""}
-    <p class="box"><span class="label">${L("片段里", "IN THE CLIP")}</span><span>${esc(w.noteEn)}</span>${zh ? `<span class="zh">${esc(w.noteZh)}</span>` : ""}</p>
-    <p class="box"><span class="label">${L("例句", "EXAMPLE")}</span><span class="en">${ex}</span>${zh ? `<span class="zh">${esc(w.exZh)}</span>` : ""}</p>
-    ${extrasHTML(w, zh)}
-    <button type="button" class="closebtn" id="closeSheet">${L("收起", "Close")}</button>
-    <p class="sheetlinks"><a href="w/${encodeURIComponent(w.word)}.html">${L("这个词的单独页面（可分享）", "Page for this word (to share)")}</a> · <a href="w/">${L("全部单词", "All words")}</a></p>
-    <p class="legal">${L("ClipWords · 6–12 年级电影词汇。高级篇覆盖 SAT® 常考词。", "ClipWords · Grades 6–12 vocab from movies. The Advanced level covers common SAT® words.")} SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site. ${L("片段来自 YouTube，版权归原作者。", "Clips play from YouTube; rights belong to their owners.")}</p>`;
-  $("closeSheet").addEventListener("click", closeSheet);
-  const sb2 = $("sayBtn"); if (sb2) sb2.addEventListener("click", () => speak(w.word));
-  $("app").classList.add("sheet-open");
-  $("closeSheet").focus({ preventScroll: true });
-}
-function extrasHTML(w, zh) {
-  const out = [];
-  const pair = (items) => items.map((s) => `<li><b>${esc(s.w)}</b>: ${esc(s.en)}${zh && s.zh ? `<span class="zh">${esc(s.zh)}</span>` : ""}</li>`).join("");
-  if ((w.syn && w.syn.length) || (w.ant && w.ant.length)) {
-    out.push(`<div class="box"><span class="label">${L("近义词 / 反义词", "SYNONYMS / ANTONYMS")}</span>${w.syn && w.syn.length ? `<ul class="wl"><li class="hd">≈</li>${pair(w.syn)}</ul>` : ""}${w.ant && w.ant.length ? `<ul class="wl"><li class="hd">≠</li>${pair(w.ant)}</ul>` : ""}</div>`);
-  }
-  if (w.root || (w.family && w.family.length)) {
-    out.push(`<div class="box"><span class="label">${L("词根 · 词形变化", "ROOTS · WORD FAMILY")}</span>${w.root ? `<span>${esc(w.root.en)}</span>${zh && w.root.zh ? `<span class="zh">${esc(w.root.zh)}</span>` : ""}` : ""}${w.family && w.family.length ? `<span class="chips">${w.family.map((f) => `<i>${esc(f)}</i>`).join("")}</span>` : ""}</div>`);
-  }
-  if (w.colloc && w.colloc.length) out.push(`<div class="box"><span class="label">${L("常见搭配", "COMMON PHRASES")}</span><span class="chips">${w.colloc.map((c) => `<i>${esc(c)}</i>`).join("")}</span></div>`);
-  if (zh && w.tipZh) out.push(`<div class="box tip"><span class="label">中国学生常错</span><span>${esc(w.tipZh)}</span></div>`);
-  return out.join("");
-}
-function speak(text) {
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
-}
-function closeSheet() { $("app").classList.remove("sheet-open"); }
-$("sheetBg").addEventListener("click", closeSheet);
-
-// ---------- YouTube player (inline mode only) ----------
-function loadClip(w, isReplay) {
-  clearTimeout(loopTimer);
-  if (!playerReady) return; // onReady loads the current clip
-  player.loadVideoById({ videoId: w.yt, startSeconds: w.start, endSeconds: w.end });
-  if (soundOn) { player.unMute(); player.setVolume(100); } else { player.mute(); }
-  if (isReplay) { litWord = false; clipEnded = false; host("listen"); say(L("再听一遍……", "One more time…")); }
-  startTicker();
-  // If the browser blocks playback with sound, fall back to muted autoplay.
-  setTimeout(() => {
-    if (!player || !player.getPlayerState) return;
-    const s = player.getPlayerState();
-    // Sound was blocked: play this clip muted and turn sound back on at the next tap. The viewer's choice is kept.
-    if (soundOn && [-1, 2, 5].includes(s)) { soundOn = false; player.mute(); player.playVideo(); $("cliprow").innerHTML = clipRow(w); armSound(); }
-  }, 1500);
-}
-function enableSound() {
-  soundOn = true; store.set("sound", true);
-  if (player && playerReady) { player.unMute(); player.setVolume(100); if (player.getPlayerState() !== 1) player.playVideo(); }
-  const it = FEED[idx]; if (it.type === "word") $("cliprow").innerHTML = clipRow(it.w);
-}
-function muteSound() {
-  soundOn = false; store.set("sound", false);
-  if (player && playerReady) player.mute();
-  const it = FEED[idx]; if (it.type === "word") $("cliprow").innerHTML = clipRow(it.w);
-}
-$("cliprow").addEventListener("click", (e) => {
-  if (e.target.closest("#muteBtn")) muteSound();
-  else if (e.target.closest("#soundBtn")) enableSound();
 });
-function drawClipbar(w) {
-  const bar = $("clipbar"); if (!bar) return;
-  const span = w.end - w.start;
-  bar.innerHTML = '<i id="clipfill"></i>' + w.cues.filter((c) => c.hit !== null).map((c) => `<span class="mk" style="left:${((c.hit - w.start) / span) * 100}%"></span>`).join("");
+
+/* Our own cover first; YouTube loads only after a tap; the cover comes back when the clip ends. */
+let api = null, cur = null, tick = null;
+const loadAPI = () => api || (api = new Promise(res => {
+  window.onYouTubeIframeAPIReady = res;
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+}));
+
+function stop() {
+  if (!cur) return;
+  clearInterval(tick);
+  const {stage, player, w, under} = cur;
+  cur = null;
+  try { player.destroy(); } catch (e) {}
+  [...stage.children].forEach(el => { if (!el.classList.contains("cover")) el.remove(); });
+  stage.querySelector(".cover").hidden = false;
+  stage.querySelector("[data-label]").textContent = "再看一遍";
+  under.querySelector(".sound").hidden = true;
+  const c = quoteCue(w); under.querySelector(".cap").innerHTML = mark(c.text, w);
 }
-function startTicker() { stopTicker(); ticker = setInterval(tick, 100); }
-function stopTicker() { if (ticker) clearInterval(ticker); ticker = null; }
-function tick() {
-  const it = FEED[idx]; if (it.type !== "word" || !player || !player.getCurrentTime) return;
-  const w = it.w, t = player.getCurrentTime();
-  const fill = $("clipfill"); if (fill) fill.style.width = Math.max(0, Math.min(100, ((t - w.start) / (w.end - w.start)) * 100)) + "%";
-  // Redraw the caption only when the visible line or its highlight changes, so the pop animation plays once.
-  let ci = -1; w.cues.forEach((c, k) => { if (t >= c.t - 0.05) ci = k; });
-  const key = ci + "|" + (ci >= 0 && w.cues[ci].hit !== null && t >= w.cues[ci].hit);
-  const cap = $("capLine");
-  if (cap && cap.dataset.key !== key) { cap.dataset.key = key; cap.innerHTML = captionHTML(w, t); fitPanel(false); }
-  const firstHit = w.cues.find((c) => c.hit !== null);
-  if (!litWord && firstHit && t >= firstHit.hit) {
-    litWord = true;
-    const cw = $("chipWord"); cw.textContent = w.word; cw.className = "w pop"; $("chipIpa").textContent = w.ipa;
-    host("wow", true);
-    say(`<b>${esc(w.word)}</b>${L("！", "!")} = ${esc(L(w.short.zh, w.short.en))}`, true);
-  }
-  const state = player.getPlayerState();
-  if (!clipEnded && (state === 0 || t >= w.end - 0.15)) {
-    clipEnded = true;
-    const f2 = $("clipfill"); if (f2) f2.style.width = "100%";
-    // Keep looping the clip until the viewer moves on.
-    clearTimeout(loopTimer);
-    loopTimer = setTimeout(() => { if (FEED[idx].type === "word" && FEED[idx].w === w) loadClip(w, true); }, 1800);
-    host("happy", true);
-    say(`<b>${esc(w.word)}</b> = ${esc(L(w.short.zh, w.short.en))}<br>${L("点「看意思」看例句，或者上滑下一个", "Tap Meaning for more, or swipe up")}`, true);
-    if (!litWord) { const cw = $("chipWord"); cw.textContent = w.word; cw.className = "w pop"; $("chipIpa").textContent = w.ipa; litWord = true; }
-  }
-}
-function initPlayer() {
-  const first = FEED.find((x) => x.type === "word").w;
-  const cur = FEED[idx].type === "word" ? FEED[idx].w : first;
-  player = new YT.Player("player", {
-    // Privacy-enhanced mode: YouTube sets no cookies until the clip plays.
-    host: "https://www.youtube-nocookie.com",
-    videoId: cur.yt,
-    playerVars: { start: Math.floor(cur.start), end: Math.ceil(cur.end), playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, mute: 1, controls: 0, disablekb: 1, cc_load_policy: 0, iv_load_policy: 3 },
+
+async function play(stage) {
+  stop();
+  const w = ALL[+stage.dataset.i], under = stage.nextElementSibling;
+  const cap = under.querySelector(".cap"), snd = under.querySelector(".sound");
+  stage.querySelector(".cover").hidden = true;
+  under.hidden = false; cap.innerHTML = "";
+  const host = document.createElement("div"); stage.appendChild(host);
+  await loadAPI();
+  const player = new YT.Player(host, {
+    host: "https://www.youtube-nocookie.com", videoId: w.yt,
+    playerVars: {start: Math.floor(w.start), end: Math.ceil(w.end), autoplay: 1, playsinline: 1, rel: 0, controls: 1, iv_load_policy: 3},
     events: {
-      onReady: () => { playerReady = true; if (FEED[idx].type === "word") loadClip(FEED[idx].w); },
-      onStateChange: () => tick()
+      onReady: e => { e.target.playVideo(); setTimeout(() => { if (cur && cur.player === e.target && e.target.getPlayerState() !== 1) { e.target.mute(); e.target.playVideo(); snd.hidden = false; } }, 1200); },
+      onStateChange: e => { if (e.data === 0 && cur && cur.player === e.target) stop(); }
     }
   });
-}
-if (INLINE) {
-  window.onYouTubeIframeAPIReady = initPlayer;
-  armSound();
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = () => { INLINE = false; render(0); };
-  document.head.appendChild(s);
+  cur = {stage, player, w, under};
+  snd.onclick = () => { player.unMute(); player.playVideo(); snd.hidden = true; };
+  tick = setInterval(() => {
+    if (!cur || cur.player !== player || !player.getCurrentTime) return;
+    const t = player.getCurrentTime();
+    if (t >= w.end) { stop(); return; }
+    const c = [...w.cues].reverse().find(c => t >= c.t);
+    cap.innerHTML = c ? mark(c.text, w, (c.hit != null && t >= c.hit) ? "" : "off") : "";
+  }, 200);
 }
 
-// ---------- Navigation ----------
-function go(n) {
-  if (n < 0 || n >= FEED.length || n === idx) return;
-  clearTimeout(loopTimer);
-  const dir = n > idx ? 1 : -1;
-  idx = n; render(dir);
-}
-$("prev").addEventListener("click", () => go(idx - 1));
-$("next").addEventListener("click", () => go(idx + 1));
-$("langZh").addEventListener("click", () => setLang("zh"));
-$("quizBtn").addEventListener("click", () => setQuiz(!QUIZ));
-function setQuiz(on) {
-  if (on === QUIZ) return;
-  const cur = FEED[idx];
-  const anchor = cur.type === "word" ? cur.w : cur.block[cur.block.length - 1];
-  QUIZ = on; store.set("quiz", on); buildFeed();
-  const n = FEED.findIndex((x) => x.type === "word" && x.w === anchor);
-  if (cur.type === "quiz") { idx = Math.min(n + 1, FEED.length - 1); render(1); }
-  else { idx = n; store.set("idx", idx); renderChrome(); } // same clip keeps playing
-  say(on ? L("小测打开了：每看完一组词做一题", "Quizzes on: one after each set of words") : L("小测关掉了，只看片段", "Quizzes off: clips only"), true);
-}
-// ---------- Level menu ----------
-function levelMenuHTML() {
-  const row = (lv, name, sub) => {
-    const n = levelWords(lv).length;
-    return `<button type="button" role="menuitemradio" data-lv="${lv}" aria-checked="${LEVEL === lv}" ${n ? "" : "disabled"}><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><small>${n ? L(`${n} 个词`, `${n} words`) : L("即将上线", "Coming soon")}</small></button>`;
-  };
-  return `<div class="menubrand">Clip<span>Words</span>${L(" 片段词", "")}</div>` + row("all", L("全部", "All levels"), "") + LEVEL_ORDER.map((lv) => row(lv, L(LEVELS[lv].zh + "篇", LEVELS[lv].en), L(LEVELS[lv].sub.zh, LEVELS[lv].sub.en))).join("");
-}
-function toggleLevelMenu(open) {
-  const m = $("levelMenu");
-  const show = open === undefined ? m.hidden : open;
-  if (show) m.innerHTML = levelMenuHTML();
-  m.hidden = !show;
-  $("series").setAttribute("aria-expanded", String(show));
-}
-function setLevel(lv) {
-  toggleLevelMenu(false);
-  if (lv === LEVEL || !levelWords(lv).length) return;
-  LEVEL = lv; store.set("level", lv); buildFeed();
-  clearTimeout(loopTimer);
-  idx = 0; store.set("idx", 0); render(1);
-  say(lv === "all" ? L("现在看全部篇目", "Showing all levels") : L(`现在只看${LEVELS[lv].zh}篇`, `Showing ${LEVELS[lv].en} only`), true);
-}
-$("series").addEventListener("click", (e) => { e.stopPropagation(); toggleLevelMenu(); });
-$("levelMenu").addEventListener("click", (e) => {
-  e.stopPropagation();
-  const b = e.target.closest("button[data-lv]");
-  if (b && !b.disabled) setLevel(b.dataset.lv);
-});
-document.addEventListener("click", () => { if (!$("levelMenu").hidden) toggleLevelMenu(false); });
-$("langEn").addEventListener("click", () => setLang("en"));
-function setLang(l) {
-  if (l === LANG) return;
-  LANG = l; store.set("lang", l);
-  // Re-render text only; keep the clip playing.
-  const it = FEED[idx];
-  renderChrome();
-  if (it.type === "word") {
-    const wasLit = litWord, wasEnded = clipEnded;
-    $("panel").innerHTML = wordPanel(it.w);
-    $("cliprow").innerHTML = clipRow(it.w);
-    $("meaningBtn").addEventListener("click", openSheet);
-    const rp = $("replayBtn"); if (rp) rp.addEventListener("click", () => loadClip(it.w, true));
-    if (!INLINE) { $("player").innerHTML = jumpTile(it.w); host("wow"); say(`<b>${esc(it.w.word)}</b> = ${esc(L(it.w.short.zh, it.w.short.en))}<br>${L("点上面到 YouTube 看这一句", "Tap above to watch the line")}`); }
-    else { litWord = false; clipEnded = false; host("listen"); say(L("仔细听……有个好词要来了", "Listen… a big word is coming")); if (wasLit || wasEnded) tick(); }
-    if ($("app").classList.contains("sheet-open")) openSheet();
-    fitPanel(true);
-  } else {
-    render(0);
-  }
-}
-window.addEventListener("resize", () => fitPanel(true));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeSheet();
-  if ($("app").classList.contains("sheet-open")) return;
-  if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(idx + 1); }
-  if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
-});
-// Vertical swipe anywhere outside the video; the sheet scrolls on its own.
-let sy = null, sx = null;
-$("app").addEventListener("touchstart", (e) => {
-  if (e.target.closest(".stage") || $("app").classList.contains("sheet-open")) { sy = null; return; }
-  sy = e.touches[0].clientY; sx = e.touches[0].clientX;
-}, { passive: true });
-$("app").addEventListener("touchend", (e) => {
-  if (sy === null) return;
-  const dy = e.changedTouches[0].clientY - sy, dx = e.changedTouches[0].clientX - sx;
-  if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.3) go(dy < 0 ? idx + 1 : idx - 1);
-  sy = null;
-}, { passive: true });
-let wheelLock = 0;
-$("app").addEventListener("wheel", (e) => {
-  if ($("app").classList.contains("sheet-open") || Math.abs(e.deltaY) < 30 || Date.now() < wheelLock) return;
-  wheelLock = Date.now() + 600; go(e.deltaY > 0 ? idx + 1 : idx - 1);
-}, { passive: true });
+document.querySelectorAll(".stage").forEach(s => s.querySelector(".cover").addEventListener("click", () => play(s)));
 
-// ---------- Start ----------
-QUIZ = store.get("quiz", true);
-LEVEL = store.get("level", "all");
-if (LEVEL !== "all" && (!LEVELS[LEVEL] || !levelWords(LEVEL).length)) LEVEL = "all";
-(function start() {
-  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  // A shared link to one word always opens, whatever level the viewer picked last time.
-  if (h && LEVEL !== "all" && !levelWords(LEVEL).some((w) => w.word === h) && ALL_WORDS.some((w) => w.word === h)) LEVEL = "all";
-  buildFeed();
-  const byHash = FEED.findIndex((x) => x.type === "word" && x.w.word === h);
-  const saved = store.get("idx", 0);
-  idx = byHash >= 0 ? byHash : (saved >= 0 && saved < FEED.length ? saved : 0);
-  render(0);
-})();
+/* Old share links use #word: scroll to that word. */
+const go = () => { const id = decodeURIComponent(location.hash.slice(1)).toLowerCase(); const el = id && document.getElementById(id); if (el) el.scrollIntoView(); };
+go(); addEventListener("hashchange", go);
+}
 </script>
 </body>
 </html>
